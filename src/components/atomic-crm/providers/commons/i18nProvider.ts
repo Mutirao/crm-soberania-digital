@@ -4,6 +4,8 @@ import englishMessages from "ra-language-english";
 import frenchMessages from "ra-language-french";
 import { raSupabaseEnglishMessages } from "ra-supabase-language-english";
 import { raSupabaseFrenchMessages } from "ra-supabase-language-french";
+import { brazilianPortugueseCrmMessages } from "./brazilianPortugueseCrmMessages";
+import { brazilianPortugueseRaMessages } from "./brazilianPortugueseRaMessages";
 import { englishCrmMessages } from "./englishCrmMessages";
 import { frenchCrmMessages } from "./frenchCrmMessages";
 
@@ -57,21 +59,48 @@ const frenchCatalog = mergeTranslations(
   frenchCrmMessages,
 );
 
-export const getInitialLocale = (): "en" | "fr" => {
+const brazilianPortugueseCatalog = mergeTranslations(
+  englishCatalog,
+  brazilianPortugueseRaMessages,
+  brazilianPortugueseCrmMessages,
+);
+
+export type CrmLocale = "pt-BR" | "en" | "fr";
+
+/**
+ * pt-BR is the default. French or English are only picked when the browser's
+ * preferred language is French, or English with no Portuguese preference at all.
+ */
+export const getInitialLocale = (): CrmLocale => {
   if (typeof navigator === "undefined") {
+    return "pt-BR";
+  }
+
+  const browserLocales = (
+    navigator.languages?.length ? navigator.languages : [navigator.language]
+  )
+    .filter(Boolean)
+    .map((locale) => locale.toLowerCase());
+  const preferredLocale = browserLocales[0] ?? "";
+
+  if (preferredLocale.startsWith("fr")) {
+    return "fr";
+  }
+  if (
+    preferredLocale.startsWith("en") &&
+    !browserLocales.some((locale) => locale.startsWith("pt"))
+  ) {
     return "en";
   }
 
-  const browserLocale = navigator.languages?.[0] ?? navigator.language;
-  if (browserLocale?.toLowerCase().startsWith("fr")) {
-    return "fr";
-  }
-
-  return "en";
+  return "pt-BR";
 };
 
 export const i18nProvider = polyglotI18nProvider(
   (locale) => {
+    if (locale === "pt-BR") {
+      return brazilianPortugueseCatalog;
+    }
     if (locale === "fr") {
       return frenchCatalog;
     }
@@ -79,6 +108,7 @@ export const i18nProvider = polyglotI18nProvider(
   },
   getInitialLocale(),
   [
+    { locale: "pt-BR", name: "Português (Brasil)" },
     { locale: "en", name: "English" },
     { locale: "fr", name: "Français" },
   ],

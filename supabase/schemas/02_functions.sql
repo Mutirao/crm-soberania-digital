@@ -57,30 +57,11 @@ CREATE OR REPLACE FUNCTION "public"."get_avatar_for_email"("email" "text") RETUR
     LANGUAGE "plpgsql"
     SET "search_path" TO 'public'
     AS $$
-declare email_hash text;
-declare gravatar_url text;
-declare gravatar_status int8;
-declare email_domain text;
-declare favicon_url text;
-declare domain_status int8;
-
 begin
-    -- Try to fetch a gravatar image
-    email_hash = encode(extensions.digest(email, 'sha256'), 'hex');
-    gravatar_url = concat('https://www.gravatar.com/avatar/', email_hash, '?d=404');
-
-    select status from extensions.http_get(gravatar_url) into gravatar_status;
-
-    if gravatar_status = 200 then
-        return gravatar_url;
-    end if;
-
-    -- Fallback to email's domain favicon if not excluded
-    email_domain = split_part(email, '@', 2);
-    return get_domain_favicon(email_domain);
-exception
-    when others then
-        return 'ERROR';
+    -- Soberania Digital: no external lookups (Gravatar / e-mail domain favicon).
+    -- Sending a hash of the e-mail of someone who signed a political letter to a
+    -- third party leaks sensitive data (LGPD art. 11). Avatars are uploaded by hand.
+    return null;
 end;
 $$;
 

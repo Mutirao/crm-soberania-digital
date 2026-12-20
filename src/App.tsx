@@ -31,6 +31,7 @@ import { CRM } from "@/components/atomic-crm/root/CRM";
  *    />
  * );
  */
-const App = () => <CRM />;
+// Soberania Digital: sem telemetria do react-admin (não enviar o hostname a terceiros).
+const App = () => <CRM disableTelemetry />;
 
 export default App;

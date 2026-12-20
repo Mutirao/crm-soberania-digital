@@ -1,5 +1,6 @@
 import { ResponsiveBar } from "@nivo/bar";
 import { format, startOfMonth } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { TrendingUp } from "lucide-react";
 import { useGetList, useTranslate } from "ra-core";
 import { memo, useMemo } from "react";
@@ -44,7 +45,7 @@ export const getDealsChartData = (deals: Deal[]): DealsChartMonth[] => {
   );
 
   return Object.keys(dealsByMonth).map((month) => ({
-    date: format(month, "MMM"),
+    date: format(month, "MMM", { locale: ptBR }),
     won: dealsByMonth[month]
       .filter((deal) => deal.stage === "won")
       .reduce((acc, deal) => acc + deal.amount, 0),
