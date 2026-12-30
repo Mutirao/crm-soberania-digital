@@ -30,6 +30,7 @@ const getBaseDataProvider = () =>
     instanceUrl: config.supabaseUrl!,
     apiKey: config.supabasePublishableKey!,
     supabaseClient: getSupabaseClient(),
+    schema: () => config.supabaseSchema || "public",
     sortOrder: "asc,desc.nullslast" as any,
   });
 

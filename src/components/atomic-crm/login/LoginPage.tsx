@@ -7,6 +7,8 @@ import { TextInput } from "@/components/admin/text-input";
 import { Notification } from "@/components/admin/notification";
 import { useConfigurationContext } from "@/components/atomic-crm/root/ConfigurationContext.tsx";
 import { SSOAuthButton } from "./SSOAuthButton";
+import { PhoneLoginForm } from "./PhoneLoginForm";
+import { config } from "../root/config";
 import {
   disableEmailPasswordAuthentication,
   googleWorkplaceDomain,
@@ -105,6 +107,9 @@ export const LoginPage = (props: { redirectTo?: string }) => {
                 {translate("ra.auth.sign_in")}
               </h1>
             </div>
+            {config.phoneAuthentication ? (
+              <PhoneLoginForm redirectTo={redirectTo} />
+            ) : null}
             {disableEmailPasswordAuthentication ? null : (
               <Form className="space-y-8" onSubmit={handleSubmit}>
                 <TextInput

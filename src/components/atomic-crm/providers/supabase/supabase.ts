@@ -9,7 +9,10 @@ export const getSupabaseClient = () => {
     supabaseClient = createClient(
       config.supabaseUrl!,
       config.supabasePublishableKey!,
-    );
+      // Em produção o CRM fica no esquema crm do Supabase da Conta da Rede.
+      { db: { schema: config.supabaseSchema || "public" } },
+      // O tipo do cliente fixa "public"; o esquema real vem da configuração.
+    ) as unknown as SupabaseClient;
   }
   return supabaseClient;
 };

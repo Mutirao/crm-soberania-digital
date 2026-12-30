@@ -21,9 +21,16 @@ const ENV_KEYS = {
   googleWorkplaceDomain: "VITE_GOOGLE_WORKPLACE_DOMAIN",
   disableEmailPasswordAuthentication:
     "VITE_DISABLE_EMAIL_PASSWORD_AUTHENTICATION",
+  supabaseSchema: "VITE_SUPABASE_SCHEMA",
+  phoneAuthentication: "VITE_PHONE_AUTHENTICATION",
+  turnstileSiteKey: "VITE_TURNSTILE_SITEKEY",
 };
 
-const BOOLEAN_KEYS = ["isDemo", "disableEmailPasswordAuthentication"];
+const BOOLEAN_KEYS = [
+  "isDemo",
+  "disableEmailPasswordAuthentication",
+  "phoneAuthentication",
+];
 
 export const renderRuntimeConfig = (env: Env): string => {
   const config = Object.fromEntries(

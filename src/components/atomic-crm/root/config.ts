@@ -13,6 +13,12 @@ export interface RuntimeConfig {
   attachmentsBucket?: string;
   googleWorkplaceDomain?: string;
   disableEmailPasswordAuthentication?: boolean;
+  /** Esquema do Postgres com as tabelas do CRM (padrão public). Em produção: crm. */
+  supabaseSchema?: string;
+  /** Entrada pelo celular com código (Conta da Rede, código no WhatsApp). */
+  phoneAuthentication?: boolean;
+  /** Chave pública do Turnstile, exigido pelo Supabase Auth no envio do código. */
+  turnstileSiteKey?: string;
 }
 
 declare global {
